@@ -1,0 +1,176 @@
+const postInput = document.getElementById("postInput");
+const publishButton = document.getElementById("publishButton");
+const feed = document.getElementById("feed");
+
+let posts = [];
+
+
+publishButton.addEventListener("click", createPost);
+
+
+function createPost() {
+
+  const text = postInput.value.trim();
+
+  if (text === "") {
+
+    alert("Écris quelque chose avant de publier !");
+
+    return;
+  }
+
+
+  const post = {
+
+    id: Date.now(),
+
+    text: text,
+
+    likes: 0,
+
+    comments: 0
+
+  };
+
+
+  posts.unshift(post);
+
+  postInput.value = "";
+
+  displayPosts();
+
+}
+
+
+function displayPosts() {
+
+  feed.innerHTML = "";
+
+
+  posts.forEach(post => {
+
+    const article = document.createElement("article");
+
+    article.className = "post";
+
+
+    article.innerHTML = `
+
+      <div class="post-header">
+
+        <div class="avatar">
+          N
+        </div>
+
+        <div>
+
+          <strong>Toi</strong>
+
+          <span>@nouveau</span>
+
+        </div>
+
+      </div>
+
+
+      <p>
+        ${escapeHTML(post.text)}
+      </p>
+
+
+      <div class="post-actions">
+
+        <button
+          onclick="likePost(${post.id})"
+        >
+          ❤️ <span>${post.likes}</span>
+        </button>
+
+
+        <button
+          onclick="commentPost(${post.id})"
+        >
+          💬 <span>${post.comments}</span>
+        </button>
+
+
+        <button
+          onclick="sharePost()"
+        >
+          ↗ Partager
+        </button>
+
+      </div>
+
+    `;
+
+
+    feed.appendChild(article);
+
+  });
+
+}
+
+
+function likePost(id) {
+
+  const post = posts.find(
+    post => post.id === id
+  );
+
+
+  if (!post) return;
+
+
+  post.likes++;
+
+  displayPosts();
+
+}
+
+
+function commentPost(id) {
+
+  const comment = prompt(
+    "Écris ton commentaire :"
+  );
+
+
+  if (!comment) return;
+
+
+  const post = posts.find(
+    post => post.id === id
+  );
+
+
+  if (!post) return;
+
+
+  post.comments++;
+
+  alert("Commentaire ajouté !");
+
+  displayPosts();
+
+}
+
+
+function sharePost() {
+
+  alert(
+    "Le partage sera connecté dans une prochaine version."
+  );
+
+}
+
+
+function escapeHTML(text) {
+
+  const div = document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+
+}
